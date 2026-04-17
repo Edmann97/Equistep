@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EquiStep — Own Your Home with 3%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./EquiStep — Own Your Home with 3%_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1c1c1a; --warm: #f7f3ec; --sand: #e8e0d0;
+    --terra: #c4622d; --clay: #d4845a; --mist: #8fa89e;
+    --border: rgba(28,28,26,0.1);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--warm); color: var(--ink); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--terra); z-index: 200; width: 0; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 4rem; background: rgba(247,243,236,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(28,28,26,0.5); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { padding: 0.7rem 1.8rem; background: var(--terra); color: #fff; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--ink); }
+
+  /* HERO */
+  .hero { min-height: 100vh; padding-top: 80px; display: grid; grid-template-columns: 55% 45%; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 5rem; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra); margin-bottom: 2rem; font-weight: 500; }
+  .hero-tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--terra); }
+  .hero-h1 { font-family: var(--serif); font-size: clamp(3.2rem, 6vw, 6.5rem); font-weight: 200; line-height: 1.0; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 1.8rem; }
+  .hero-h1 em { font-style: italic; color: var(--terra); }
+  .hero-sub { font-size: 1.05rem; line-height: 1.85; color: rgba(28,28,26,0.6); max-width: 30rem; margin-bottom: 1.5rem; }
+  .hero-sub strong { color: var(--ink); font-weight: 500; }
+  .hero-freedom { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .freedom-chip { font-size: 0.72rem; padding: 0.4rem 0.9rem; background: var(--sand); color: rgba(28,28,26,0.65); letter-spacing: 0.05em; border-radius: 2px; }
+  .freedom-chip.active { background: var(--terra); color: #fff; }
+  .hero-actions { display: flex; align-items: center; gap: 2rem; }
+  .btn-primary { padding: 1rem 2.6rem; background: var(--terra); color: #fff; font-family: var(--sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.22s; }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-2px); }
+  .btn-text { font-size: 0.8rem; color: rgba(28,28,26,0.5); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+  .btn-text:hover { color: var(--ink); border-color: var(--ink); }
+
+  .hero-right { background: var(--ink); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 4rem 3.5rem; }
+  .hero-pct { position: absolute; bottom: -4rem; right: -3rem; font-family: var(--serif); font-size: 28rem; font-weight: 200; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; }
+  .deposit-visual { position: relative; z-index: 2; width: 100%; }
+  .dv-label { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 2rem; }
+  .dv-bar-wrap { margin-bottom: 2.5rem; }
+  .dv-bar-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.7rem; }
+  .dv-bar-name { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+  .dv-bar-pct { font-family: var(--serif); font-size: 1.1rem; color: #fff; }
+  .dv-bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .dv-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s ease; width: 0; }
+  .fill-terra { background: var(--terra); }
+  .fill-clay { background: var(--clay); }
+  .fill-mist { background: var(--mist); }
+  .dv-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 1.5rem 0; }
+  .dv-you { display: flex; justify-content: space-between; align-items: baseline; }
+  .dv-you-label { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+  .dv-you-val { font-family: var(--serif); font-size: 3.2rem; font-weight: 200; color: var(--clay); line-height: 1; }
+  .dv-you-sub { font-size: 0.78rem; color: rgba(255,255,255,0.28); margin-top: 0.4rem; }
+  .dv-note { font-size: 0.68rem; color: rgba(255,255,255,0.2); line-height: 1.7; margin-top: 1.5rem; }
+
+  /* MARQUEE */
+  .marquee { background: var(--terra); padding: 0.85rem 0; overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-block; animation: mq 30s linear infinite; }
+  .mi { display: inline-block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.82); margin: 0 2.5rem; }
+  .md { display: inline-block; width: 3px; height: 3px; background: rgba(255,255,255,0.35); border-radius: 50%; vertical-align: middle; margin: 0 0.5rem; }
+  @keyframes mq { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SHARED */
+  section { padding: 8rem 5rem; }
+  .s-label { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+  .s-label::before { content: ''; display: block; width: 18px; height: 2px; background: var(--terra); }
+  .s-h2 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.8rem); font-weight: 200; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+  .s-h2 em { font-style: italic; color: var(--terra); }
+  .s-body { font-size: 0.92rem; line-height: 1.85; color: rgba(28,28,26,0.6); }
+
+  /* REFRAME */
+  .reframe { background: var(--sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .reframe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start; }
+  .reframe-left .s-h2 { margin: 0.8rem 0 1.5rem; }
+  .reframe-left .s-body { max-width: 28rem; margin-bottom: 2.5rem; }
+  .old-new { display: flex; flex-direction: column; gap: 1px; }
+  .on-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .on-cell { padding: 1.4rem 1.6rem; }
+  .on-cell.old-head { background: rgba(28,28,26,0.06); }
+  .on-cell.new-head { background: var(--terra); }
+  .on-head-label { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+  .on-cell.old-head .on-head-label { color: rgba(28,28,26,0.4); }
+  .on-cell.new-head .on-head-label { color: rgba(255,255,255,0.6); }
+  .on-cell.old { background: var(--warm); }
+  .on-cell.new { background: rgba(196,98,45,0.06); }
+  .on-item-label { font-size: 0.7rem; color: rgba(28,28,26,0.4); margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+  .on-item-val { font-family: var(--serif); font-size: 1.3rem; font-weight: 200; color: var(--ink); }
+  .on-cell.new .on-item-val { color: var(--terra); }
+  .on-item-note { font-size: 0.72rem; color: rgba(28,28,26,0.45); margin-top: 0.2rem; }
+
+  /* FREEDOM */
+  .freedom { background: var(--ink); color: #fff; }
+  .freedom .s-label { color: rgba(212,132,90,0.65); }
+  .freedom .s-label::before { background: rgba(212,132,90,0.5); }
+  .freedom .s-h2 { color: var(--warm); margin: 0.8rem 0 1.5rem; }
+  .freedom .s-h2 em { color: var(--clay); }
+  .freedom-intro { font-size: 0.95rem; line-height: 1.85; color: rgba(247,243,236,0.5); max-width: 34rem; margin-bottom: 4rem; }
+  .freedom-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .fc { padding: 2.5rem 2rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); transition: background 0.3s; }
+  .fc:hover { background: rgba(255,255,255,0.09); }
+  .fc-icon { font-size: 2rem; margin-bottom: 1.5rem; }
+  .fc-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: #fff; margin-bottom: 0.8rem; }
+  .fc-body { font-size: 0.78rem; line-height: 1.8; color: rgba(255,255,255,0.42); }
+  .fc-pct { display: inline-block; margin-top: 1.2rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 200; color: var(--clay); }
+  .freedom-callout { margin-top: 3rem; padding: 2.5rem 3rem; background: rgba(196,98,45,0.15); border-left: 3px solid var(--terra); display: flex; align-items: center; justify-content: space-between; gap: 4rem; }
+  .fc-callout-text { font-family: var(--serif); font-size: 1.4rem; font-weight: 200; font-style: italic; color: rgba(247,243,236,0.8); line-height: 1.5; max-width: 38rem; }
+  .fc-callout-stat { text-align: right; flex-shrink: 0; }
+  .fc-callout-num { font-family: var(--serif); font-size: 3.5rem; font-weight: 200; color: var(--clay); line-height: 1; }
+  .fc-callout-lbl { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(247,243,236,0.3); margin-top: 0.3rem; }
+
+  /* HOW */
+  .how { background: var(--warm); }
+  .how-header { max-width: 36rem; margin-bottom: 5rem; }
+  .how-header .s-h2 { margin: 0.8rem 0 1.2rem; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .step { background: var(--sand); padding: 3rem 2.5rem; transition: background 0.3s; }
+  .step:hover { background: var(--ink); }
+  .step:hover .step-num, .step:hover .step-title, .step:hover .step-body, .step:hover .step-pill { color: rgba(255,255,255,0.9); }
+  .step:hover .step-num { color: rgba(255,255,255,0.08); }
+  .step:hover .step-body { color: rgba(255,255,255,0.5); }
+  .step:hover .step-pill { color: var(--clay); }
+  .step-num { font-family: var(--serif); font-size: 5rem; font-weight: 200; color: rgba(28,28,26,0.1); line-height: 1; margin-bottom: 1.5rem; transition: color 0.3s; }
+  .step-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; color: var(--ink); margin-bottom: 1rem; transition: color 0.3s; }
+  .step-body { font-size: 0.83rem; line-height: 1.85; color: rgba(28,28,26,0.6); transition: color 0.3s; }
+  .step-pill { display: inline-block; margin-top: 1.5rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terra); font-weight: 500; transition: color 0.3s; }
+
+  /* COSTS */
+  .costs { background: var(--sand); }
+  .costs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start; }
+  .costs-header .s-h2 { margin: 0.8rem 0 1.5rem; }
+  .pct-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+  .pct-table th { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(28,28,26,0.4); font-weight: 400; padding: 0.9rem 1.2rem; border-bottom: 2px solid var(--border); text-align: left; }
+  .pct-table td { padding: 0.95rem 1.2rem; font-size: 0.84rem; border-bottom: 1px solid var(--border); color: rgba(28,28,26,0.7); }
+  .pct-table td:first-child { color: rgba(28,28,26,0.45); font-size: 0.78rem; }
+  .pct-table .val { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
+  .pct-table .val.accent { color: var(--terra); }
+  .vs-rent { margin-top: 1.5rem; padding: 1.4rem 1.6rem; background: rgba(196,98,45,0.07); border-left: 3px solid var(--terra); }
+  .vs-rent-lbl { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); font-weight: 500; margin-bottom: 0.4rem; }
+  .vs-rent-txt { font-size: 0.8rem; line-height: 1.75; color: rgba(28,28,26,0.65); }
+  .monthly-card { background: var(--ink); padding: 3rem; }
+  .mc-lbl { font-size: 0.64rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-bottom: 2rem; }
+  .mc-rows { display: flex; flex-direction: column; margin-bottom: 1.5rem; }
+  .mc-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.82rem; }
+  .mc-row:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+  .mc-row-lbl { color: rgba(255,255,255,0.42); }
+  .mc-row-val { font-family: var(--serif); font-size: 1.15rem; font-weight: 200; color: #fff; }
+  .mc-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.5rem; }
+  .mc-total-lbl { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+  .mc-total-val { font-family: var(--serif); font-size: 2.6rem; font-weight: 200; color: var(--clay); }
+  .mc-note { font-size: 0.68rem; color: rgba(255,255,255,0.2); margin-top: 1rem; line-height: 1.7; }
+
+  /* OUTCOME */
+  .outcome { background: var(--ink); }
+  .outcome .s-label { color: rgba(212,132,90,0.65); }
+  .outcome .s-label::before { background: rgba(212,132,90,0.5); }
+  .outcome .s-h2 { color: var(--warm); margin: 0.8rem 0 1.2rem; }
+  .outcome .s-h2 em { color: var(--clay); }
+  .outcome .s-body { color: rgba(247,243,236,0.42); max-width: 34rem; }
+  .outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .oc { padding: 3rem 2.5rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); transition: background 0.3s; }
+  .oc:hover { background: rgba(255,255,255,0.07); }
+  .oc.featured { background: var(--terra); border-color: var(--terra); }
+  .oc.featured:hover { background: #b5572a; }
+  .oc-who { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 2.2rem; font-weight: 500; }
+  .oc.featured .oc-who { color: rgba(255,255,255,0.6); }
+  .oc-dep-lbl { font-size: 0.8rem; color: rgba(255,255,255,0.28); margin-bottom: 0.2rem; font-family: var(--serif); }
+  .oc.featured .oc-dep-lbl { color: rgba(255,255,255,0.52); }
+  .oc-dep-val { font-family: var(--serif); font-size: 3.2rem; font-weight: 200; color: #fff; line-height: 1; margin-bottom: 0.4rem; }
+  .oc-dep-note { font-size: 0.72rem; color: rgba(255,255,255,0.28); margin-bottom: 2rem; }
+  .oc.featured .oc-dep-note { color: rgba(255,255,255,0.5); }
+  .oc-rows { display: flex; flex-direction: column; }
+  .oc-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.78rem; }
+  .oc-row-lbl { color: rgba(255,255,255,0.35); }
+  .oc-row-val { color: rgba(255,255,255,0.72); }
+  .oc-row-val.good { color: #7ec8a4; font-weight: 500; }
+  .oc.featured .oc-row-val.good { color: #fff; font-weight: 500; }
+  .oc-badge { display: inline-block; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.7rem; background: rgba(255,255,255,0.18); color: #fff; margin-top: 1.5rem; }
+  .oc-savings-note { margin-top: 1.2rem; padding: 0.9rem 1rem; background: rgba(255,255,255,0.1); font-size: 0.75rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+  /* TIMELINE */
+  .journey { background: var(--warm); }
+  .journey-header { max-width: 36rem; margin-bottom: 5rem; }
+  .journey-header .s-h2 { margin: 0.8rem 0 1.2rem; }
+  .timeline { display: grid; grid-template-columns: repeat(6, 1fr); position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 1px; background: var(--border); z-index: 0; }
+  .tl { position: relative; z-index: 1; padding: 0 1.2rem 0 0; }
+  .tl-dot { width: 15px; height: 15px; border-radius: 50%; background: var(--warm); border: 2px solid var(--border); margin-bottom: 2rem; }
+  .tl.on .tl-dot { background: var(--terra); border-color: var(--terra); }
+  .tl-yr { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(28,28,26,0.33); margin-bottom: 0.4rem; }
+  .tl.on .tl-yr { color: var(--terra); font-weight: 500; }
+  .tl-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.3; }
+  .tl-desc { font-size: 0.76rem; line-height: 1.7; color: rgba(28,28,26,0.52); }
+  .tl-highlight { display: inline-block; margin-top: 0.6rem; font-family: var(--serif); font-size: 1rem; color: var(--terra); }
+
+  /* FAQ */
+  .faq { background: var(--sand); }
+  .faq-header { max-width: 36rem; margin-bottom: 4rem; }
+  .faq-header .s-h2 { margin: 0.8rem 0; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .faq-item { background: var(--warm); padding: 2.2rem 2.5rem; transition: background 0.22s; }
+  .faq-item:hover { background: var(--ink); }
+  .faq-item:hover .faq-q { color: #fff; }
+  .faq-item:hover .faq-a { color: rgba(255,255,255,0.48); }
+  .faq-q { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 0.9rem; line-height: 1.4; transition: color 0.22s; }
+  .faq-a { font-size: 0.8rem; line-height: 1.82; color: rgba(28,28,26,0.58); transition: color 0.22s; }
+
+  /* CTA */
+  .cta-wrap { background: var(--terra); display: grid; grid-template-columns: 1fr 1fr; min-height: 70vh; overflow: hidden; }
+  .cta-left { padding: 7rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .cta-eyebrow { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1.5rem; }
+  .cta-h2 { font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 4.2rem); font-weight: 200; color: #fff; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 1.8rem; }
+  .cta-h2 em { font-style: italic; color: rgba(255,255,255,0.6); }
+  .cta-sub { font-size: 0.88rem; line-height: 1.82; color: rgba(255,255,255,0.52); max-width: 25rem; margin-bottom: 3rem; }
+  .trust-row { display: flex; gap: 2.5rem; }
+  .trust-num { font-family: var(--serif); font-size: 2rem; font-weight: 200; color: #fff; }
+  .trust-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.38); letter-spacing: 0.05em; }
+  .cta-right { background: var(--warm); padding: 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .form-title { font-family: var(--serif); font-size: 1.8rem; font-weight: 200; color: var(--ink); margin-bottom: 0.4rem; }
+  .form-sub { font-size: 0.8rem; color: rgba(28,28,26,0.45); margin-bottom: 2.5rem; line-height: 1.7; }
+  .fg { margin-bottom: 1.1rem; }
+  .fg label { display: block; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(28,28,26,0.4); margin-bottom: 0.42rem; }
+  .fg input, .fg select { width: 100%; padding: 0.85rem 1rem; background: #fff; border: 1px solid var(--border); color: var(--ink); font-family: var(--sans); font-size: 0.86rem; outline: none; transition: border-color 0.2s; appearance: none; }
+  .fg input:focus, .fg select:focus { border-color: var(--terra); }
+  .fg input::placeholder { color: rgba(28,28,26,0.22); }
+  .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-form { width: 100%; padding: 1.1rem; background: var(--ink); color: #fff; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; margin-top: 0.5rem; transition: all 0.22s; }
+  .btn-form:hover { background: var(--terra); transform: translateY(-2px); }
+  .form-fine { font-size: 0.64rem; color: rgba(28,28,26,0.3); margin-top: 1rem; line-height: 1.75; }
+
+  footer { background: var(--ink); padding: 3.5rem 5rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 4rem; }
+  .footer-logo { font-family: var(--serif); font-size: 1.3rem; color: rgba(247,243,236,0.28); flex-shrink: 0; }
+  .footer-legal { font-size: 0.64rem; color: rgba(247,243,236,0.18); max-width: 52rem; line-height: 1.8; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.72s ease, transform 0.72s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress" id="prog" style="width: 0%;"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html#">EquiStep</a>
+  <div class="nav-links">
+    <a href="file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html#how">How it Works</a>
+    <a href="file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html#freedom">Your Savings</a>
+    <a href="file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html#outcome">Your Outcome</a>
+    <a href="file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html#faq">FAQs</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById(&#39;apply&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">Check Eligibility</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left reveal visible">
+    <div class="hero-tag">Shared equity home finance</div>
+    <h1 class="hero-h1">Own your<br>home<br>with <em>3%.</em></h1>
+    <p class="hero-sub">A standard mortgage needs a 10% deposit. EquiStep funds 7% of it. <strong>You bring just 3%</strong> — and keep the rest of your savings to work for you.</p>
+    <div class="hero-freedom">
+      <span class="freedom-chip active">Get on the ladder</span>
+      <span class="freedom-chip">Refurb your new home</span>
+      <span class="freedom-chip">Keep an emergency fund</span>
+      <span class="freedom-chip">Invest the rest</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById(&#39;apply&#39;).scrollIntoView({behavior:&#39;smooth&#39;})">See if I qualify</button>
+      <a href="file:///C:/Users/Edward.Mann/Downloads/equistep-landing_1.html#how" class="btn-text">How does it work?</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-pct">3%</div>
+    <div class="deposit-visual reveal visible" style="transition-delay:0.2s">
+      <div class="dv-label">How your 10% deposit is structured</div>
+      <div class="dv-bar-wrap">
+        <div class="dv-bar-title"><span class="dv-bar-name">Your contribution</span><span class="dv-bar-pct">3%</span></div>
+        <div class="dv-bar"><div class="dv-bar-fill fill-clay" data-w="30" style="width: 30%;"></div></div>
+      </div>
+      <div class="dv-bar-wrap">
+        <div class="dv-bar-title"><span class="dv-bar-name">EquiStep funds</span><span class="dv-bar-pct">7%</span></div>
+        <div class="dv-bar"><div class="dv-bar-fill fill-terra" data-w="70" style="width: 70%;"></div></div>
+      </div>
+      <div class="dv-bar-wrap">
+        <div class="dv-bar-title"><span class="dv-bar-name">Mortgage</span><span class="dv-bar-pct">90%</span></div>
+        <div class="dv-bar"><div class="dv-bar-fill fill-mist" data-w="100" style="width: 100%;"></div></div>
+      </div>
+      <div class="dv-divider"></div>
+      <div class="dv-you">
+        <div>
+          <div class="dv-you-label">You need upfront</div>
+          <div class="dv-you-val">3%</div>
+          <div class="dv-you-sub">of the purchase price. That's it.</div>
+        </div>
+      </div>
+      <div class="dv-note">At year 5, EquiStep converts its stake to 10% of property value. Your remaining equity and the property are fully yours.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span class="mi">Only 3% upfront</span><span class="md"></span>
+    <span class="mi">Keep 7% for what matters</span><span class="md"></span>
+    <span class="mi">Refurb from day one</span><span class="md"></span>
+    <span class="mi">Stay invested</span><span class="md"></span>
+    <span class="mi">Build equity from month one</span><span class="md"></span>
+    <span class="mi">Your name on the mortgage</span><span class="md"></span>
+    <span class="mi">Refinanceable at year 5</span><span class="md"></span>
+    <span class="mi">Your home. Your terms.</span><span class="md"></span>
+    <span class="mi">Only 3% upfront</span><span class="md"></span>
+    <span class="mi">Keep 7% for what matters</span><span class="md"></span>
+    <span class="mi">Refurb from day one</span><span class="md"></span>
+    <span class="mi">Stay invested</span><span class="md"></span>
+    <span class="mi">Build equity from month one</span><span class="md"></span>
+    <span class="mi">Your name on the mortgage</span><span class="md"></span>
+    <span class="mi">Refinanceable at year 5</span><span class="md"></span>
+    <span class="mi">Your home. Your terms.</span><span class="md"></span>
+  </div>
+</div>
+
+<!-- REFRAME -->
+<section class="reframe">
+  <div class="reframe-grid">
+    <div class="reframe-left reveal visible">
+      <div class="s-label">The problem with today's system</div>
+      <h2 class="s-h2">Why should buying a home <em>wipe out</em> your savings?</h2>
+      <p class="s-body">The traditional route demands you pour everything into a deposit — leaving nothing for the home itself, nothing for emergencies, nothing to keep growing. You finally get on the ladder and immediately feel financially exposed.</p>
+      <p class="s-body" style="margin-top:1rem;">EquiStep changes the equation. Put in 3%, keep 7% working for you, and still get a full 10% deposit mortgage.</p>
+    </div>
+    <div class="reveal visible" style="transition-delay:0.15s">
+      <div class="old-new">
+        <div class="on-row">
+          <div class="on-cell old-head"><span class="on-head-label">The old way</span></div>
+          <div class="on-cell new-head"><span class="on-head-label">With EquiStep</span></div>
+        </div>
+        <div class="on-row">
+          <div class="on-cell old">
+            <div class="on-item-label">Your upfront contribution</div>
+            <div class="on-item-val">10% of price</div>
+            <div class="on-item-note">All from your savings</div>
+          </div>
+          <div class="on-cell new">
+            <div class="on-item-label">Your upfront contribution</div>
+            <div class="on-item-val">3% of price</div>
+            <div class="on-item-note">EquiStep covers the other 7%</div>
+          </div>
+        </div>
+        <div class="on-row">
+          <div class="on-cell old">
+            <div class="on-item-label">Savings left after purchase</div>
+            <div class="on-item-val">Near zero</div>
+            <div class="on-item-note">Vulnerable from day one</div>
+          </div>
+          <div class="on-cell new">
+            <div class="on-item-label">Savings left after purchase</div>
+            <div class="on-item-val">7% of price</div>
+            <div class="on-item-note">Deploy as you choose</div>
+          </div>
+        </div>
+        <div class="on-row">
+          <div class="on-cell old">
+            <div class="on-item-label">Budget for refurb / life</div>
+            <div class="on-item-val">£0</div>
+            <div class="on-item-note">Stretched thin from the start</div>
+          </div>
+          <div class="on-cell new">
+            <div class="on-item-label">Budget for refurb / life</div>
+            <div class="on-item-val">Up to you</div>
+            <div class="on-item-note">Refurb, invest, hold — your call</div>
+          </div>
+        </div>
+        <div class="on-row">
+          <div class="on-cell old">
+            <div class="on-item-label">LTV at year 5</div>
+            <div class="on-item-val">~71%</div>
+            <div class="on-item-note">Refinanceable</div>
+          </div>
+          <div class="on-cell new">
+            <div class="on-item-label">LTV at year 5</div>
+            <div class="on-item-val">~71%</div>
+            <div class="on-item-note">Same outcome, more freedom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREEDOM / SAVINGS -->
+<section class="freedom" id="freedom">
+  <div class="reveal visible">
+    <div class="s-label">Your savings — freed up</div>
+    <h2 class="s-h2">That 7% you didn't <em>have to spend?</em><br>Here's what it can do.</h2>
+    <p class="freedom-intro">Traditionally, buying a home means draining every penny of savings into the deposit. With EquiStep, you keep 7% of the purchase price in your pocket. That's real money — put it to work.</p>
+  </div>
+  <div class="freedom-cards reveal visible" style="transition-delay:0.1s">
+    <div class="fc">
+      <div class="fc-icon">🔨</div>
+      <div class="fc-title">Refurb your new home</div>
+      <div class="fc-body">New kitchen. Better bathrooms. Actually make it the home you deserve — from day one, not year five when you've finally saved up again.</div>
+      <div class="fc-pct">7% to spend</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon">📈</div>
+      <div class="fc-title">Keep investing</div>
+      <div class="fc-body">Don't liquidate your portfolio to buy a house. Keep your ISA, your funds, your assets working. Own property and stay invested at the same time.</div>
+      <div class="fc-pct">Stay in the market</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon">🛡️</div>
+      <div class="fc-title">Build an emergency fund</div>
+      <div class="fc-body">Buying a home with nothing in reserve is stressful. Keep a buffer. Boilers break. Life happens. Go into homeownership with a safety net, not without one.</div>
+      <div class="fc-pct">Sleep better</div>
+    </div>
+    <div class="fc">
+      <div class="fc-icon">🌍</div>
+      <div class="fc-title">Live your life</div>
+      <div class="fc-body">Buying a home shouldn't mean freezing everything else. Holiday. Wedding. Career change. Your savings are yours — not a toll fee to get through the front door.</div>
+      <div class="fc-pct">No trade-off</div>
+    </div>
+  </div>
+  <div class="freedom-callout reveal visible" style="transition-delay:0.15s">
+    <div class="fc-callout-text">You deserve a home <em>and</em> a financial life. EquiStep means you don't have to choose between the two.</div>
+    <div class="fc-callout-stat">
+      <div class="fc-callout-num">7%</div>
+      <div class="fc-callout-lbl">of your property price stays in your hands</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header reveal visible">
+    <div class="s-label">How it works</div>
+    <h2 class="s-h2">Three steps. <em>No surprises.</em></h2>
+    <p class="s-body" style="margin-top:1rem;">EquiStep tops up your deposit in exchange for a 10% equity share of the property value at year 5. Transparent from day one.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal visible" style="transition-delay:0.05s">
+      <div class="step-num">01</div>
+      <div class="step-title">We top up your deposit</div>
+      <div class="step-body">You bring 3% of the purchase price. EquiStep contributes 7%. Together that's a full 10% deposit — unlocking a standard mortgage at competitive rates. Your remaining savings stay with you.</div>
+      <span class="step-pill">Day one →</span>
+    </div>
+    <div class="step reveal visible" style="transition-delay:0.15s">
+      <div class="step-num">02</div>
+      <div class="step-title">You own your home</div>
+      <div class="step-body">The mortgage is in your name. You are the legal owner. You pay a small monthly fee to EquiStep on top of your mortgage — covering interest on their contribution and a service charge.</div>
+      <span class="step-pill">Years 1–5 →</span>
+    </div>
+    <div class="step reveal visible" style="transition-delay:0.25s">
+      <div class="step-num">03</div>
+      <div class="step-title">Convert and move on</div>
+      <div class="step-body">At year 5, EquiStep converts its stake into 10% of the property's current value. With typical growth your LTV will be around 71% — well within remortgage territory. EquiStep exits. The home is entirely yours.</div>
+      <span class="step-pill">Year 5 →</span>
+    </div>
+  </div>
+</section>
+
+<!-- COSTS -->
+<section class="costs" id="costs">
+  <div class="costs-grid">
+    <div class="costs-header reveal visible">
+      <div class="s-label">Your monthly costs</div>
+      <h2 class="s-h2">A little more than rent. <em>A lot more to show for it.</em></h2>
+      <p class="s-body" style="margin-top:1rem; margin-bottom:1.5rem;">All costs below are expressed as a percentage of your purchase price — so they scale with your property and remain directly comparable whatever your budget.</p>
+      <table class="pct-table">
+        <thead>
+          <tr><th>Cost</th><th>% of price / yr</th><th>What it covers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Mortgage (3.75%, 25yr)</td><td class="val">~5.6%</td><td>Your repayment mortgage</td></tr>
+          <tr><td>EquiStep interest</td><td class="val">0.35%</td><td>5% on the 7% they contributed</td></tr>
+          <tr><td>EquiStep service fee</td><td class="val">0.2%</td><td>Annual admin &amp; servicing</td></tr>
+          <tr><td style="font-weight:500; color:var(--ink)">Total annual cost</td><td class="val accent">~6.15%</td><td>All in, per year</td></tr>
+        </tbody>
+      </table>
+      <div class="vs-rent">
+        <div class="vs-rent-lbl">vs renting the same property</div>
+        <div class="vs-rent-txt">Renting typically costs 4–5% of property value per year — and leaves you with <strong>zero equity</strong>. With EquiStep you pay a touch more and you're building real ownership every month.</div>
+      </div>
+    </div>
+    <div class="reveal visible" style="transition-delay:0.15s">
+      <div class="monthly-card">
+        <div class="mc-lbl">What you pay each month — as % of property</div>
+        <div class="mc-rows">
+          <div class="mc-row"><span class="mc-row-lbl">Mortgage payment</span><span class="mc-row-val">~0.46% / mo</span></div>
+          <div class="mc-row"><span class="mc-row-lbl">EquiStep interest</span><span class="mc-row-val">0.029% / mo</span></div>
+          <div class="mc-row"><span class="mc-row-lbl">EquiStep service fee</span><span class="mc-row-val">0.017% / mo</span></div>
+        </div>
+        <div class="mc-total">
+          <span class="mc-total-lbl">Total per month</span>
+          <span class="mc-total-val">~0.51%</span>
+        </div>
+        <div class="mc-note">One-off arrangement fee of 0.3% of purchase price on completion. All other costs are in the monthly figure above. On a £400k home that's ~£2,040/mo total. On a £600k home ~£3,060/mo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="outcome" id="outcome">
+  <div class="reveal visible">
+    <div class="s-label">Your year 5 position</div>
+    <h2 class="s-h2">Where each path <em>leads</em></h2>
+    <p class="s-body" style="margin-top:1rem;">After five years, expressed as a percentage of the purchase price — so you can compare fairly whatever your budget.</p>
+  </div>
+  <div class="outcome-grid reveal visible" style="transition-delay:0.1s">
+    <div class="oc">
+      <div class="oc-who">If you keep renting</div>
+      <div class="oc-dep-lbl">Cash needed today</div>
+      <div class="oc-dep-val">0%</div>
+      <div class="oc-dep-note">of purchase price</div>
+      <div class="oc-rows">
+        <div class="oc-row"><span class="oc-row-lbl">Total paid over 5 years</span><span class="oc-row-val">~29% of price</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Equity you own</span><span class="oc-row-val">0%</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Net wealth at year 5</span><span class="oc-row-val">(29% of price)</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">On the ladder?</span><span class="oc-row-val">No</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Savings kept at purchase</span><span class="oc-row-val">All of them</span></div>
+      </div>
+    </div>
+    <div class="oc featured">
+      <div class="oc-who">With EquiStep ★</div>
+      <div class="oc-dep-lbl">Cash needed today</div>
+      <div class="oc-dep-val">3%</div>
+      <div class="oc-dep-note">of purchase price — keep the other 7%</div>
+      <div class="oc-rows">
+        <div class="oc-row"><span class="oc-row-lbl">Total paid over 5 years</span><span class="oc-row-val">~33% of price</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Your net equity at year 5</span><span class="oc-row-val good">~21% of price</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">LTV — refinanceable?</span><span class="oc-row-val good">~71% ✓</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">On the ladder?</span><span class="oc-row-val good">Yes ✓</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Savings kept at purchase</span><span class="oc-row-val good">7% of price</span></div>
+      </div>
+      <div class="oc-savings-note">That 7% you kept? Invest it, refurb with it, hold it as a buffer — it's yours.</div>
+      <span class="oc-badge">Recommended path</span>
+    </div>
+    <div class="oc">
+      <div class="oc-who">Traditional purchase</div>
+      <div class="oc-dep-lbl">Cash needed today</div>
+      <div class="oc-dep-val">10%</div>
+      <div class="oc-dep-note">of purchase price — savings wiped out</div>
+      <div class="oc-rows">
+        <div class="oc-row"><span class="oc-row-lbl">Total paid over 5 years</span><span class="oc-row-val">~38% of price</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Your net equity at year 5</span><span class="oc-row-val">~32% of price</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">LTV — refinanceable?</span><span class="oc-row-val good">~71% ✓</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">On the ladder?</span><span class="oc-row-val good">Yes ✓</span></div>
+        <div class="oc-row"><span class="oc-row-lbl">Savings kept at purchase</span><span class="oc-row-val">~0%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="journey">
+  <div class="journey-header reveal visible">
+    <div class="s-label">Your journey</div>
+    <h2 class="s-h2">What happens <em>year by year</em></h2>
+  </div>
+  <div class="timeline reveal visible" style="transition-delay:0.1s">
+    <div class="tl on"><div class="tl-dot"></div><div class="tl-yr">Day one</div><div class="tl-title">You get the keys</div><div class="tl-desc">You put in 3%. EquiStep puts in 7%. Mortgage completes. You keep your remaining savings.</div><div class="tl-highlight">3% in, 7% free</div></div>
+    <div class="tl on"><div class="tl-dot"></div><div class="tl-yr">Year 1</div><div class="tl-title">Equity builds</div><div class="tl-desc">At 2% annual growth your gross equity is already ~14% of the original price.</div><div class="tl-highlight">~14% equity</div></div>
+    <div class="tl on"><div class="tl-dot"></div><div class="tl-yr">Year 2–3</div><div class="tl-title">Growing steadily</div><div class="tl-desc">Value rises, mortgage reduces. Equity compounds quietly in the background.</div><div class="tl-highlight">~19% equity</div></div>
+    <div class="tl on"><div class="tl-dot"></div><div class="tl-yr">Year 4</div><div class="tl-title">Well on your way</div><div class="tl-desc">~23% of original price in gross equity. LTV approaching 75%.</div><div class="tl-highlight">~23% equity</div></div>
+    <div class="tl on"><div class="tl-dot"></div><div class="tl-yr">Year 5</div><div class="tl-title">Conversion point</div><div class="tl-desc">EquiStep takes 10% of current value. You keep ~21% net. LTV: ~71%.</div><div class="tl-highlight">~21% net yours</div></div>
+    <div class="tl on"><div class="tl-dot"></div><div class="tl-yr">Beyond</div><div class="tl-title">Entirely yours</div><div class="tl-desc">Remortgage at competitive rates. EquiStep has exited. It's just your home.</div><div class="tl-highlight">Free &amp; clear</div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-header reveal visible">
+    <div class="s-label">Questions</div>
+    <h2 class="s-h2">Straight answers</h2>
+  </div>
+  <div class="faq-grid reveal visible" style="transition-delay:0.1s">
+    <div class="faq-item"><div class="faq-q">Why only 3%? How does the maths work?</div><div class="faq-a">A standard mortgage needs a 10% deposit. EquiStep funds 70% of that deposit (7% of the purchase price). You cover the remaining 30% — which is 3% of the price. The lender sees a full 10% deposit and lends on normal terms.</div></div>
+    <div class="faq-item"><div class="faq-q">Is it really my home? Am I on the mortgage?</div><div class="faq-a">Yes — completely. The mortgage is in your name. You are the legal owner. EquiStep does not appear on the title deeds during the 5-year term. You live in it, decorate it and build equity in it from day one.</div></div>
+    <div class="faq-item"><div class="faq-q">What does the 10% conversion mean in practice?</div><div class="faq-a">At year 5, EquiStep converts its stake into 10% of your property's then-value. If the property has grown at 2% per year that's roughly 10.4% of your original price — but your equity will have grown significantly more. You keep ~21% of the original price in net equity and your LTV drops to ~71%.</div></div>
+    <div class="faq-item"><div class="faq-q">Can I use the 7% I've kept for renovations?</div><div class="faq-a">Absolutely — that's one of the most popular uses. Buyers often use the freed-up capital to renovate, redecorate or extend their new home from day one, rather than waiting years to save again after buying. It's your money to do with as you choose.</div></div>
+    <div class="faq-item"><div class="faq-q">What if house prices fall?</div><div class="faq-a">EquiStep's conversion is a percentage of property value — so if prices fall, the conversion amount falls too. Your mortgage balance reduces every year regardless, which protects your equity position. We model scenarios down to -2% annual falls and the product holds up.</div></div>
+    <div class="faq-item"><div class="faq-q">Who is eligible?</div><div class="faq-a">EquiStep is for buyers who can service a mortgage but are held back by the full 10% deposit requirement. You'll need a minimum of around 3% of your target property price available. Our eligibility check takes two minutes and doesn't affect your credit score.</div></div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<div class="cta-wrap" id="apply">
+  <div class="cta-left reveal visible">
+    <div class="cta-eyebrow">Ready to take the first step?</div>
+    <h2 class="cta-h2">Your home.<br>Your savings.<br><em>Both.</em></h2>
+    <p class="cta-sub">You shouldn't have to choose between getting on the ladder and keeping your financial life intact. EquiStep lets you have both.</p>
+    <div class="trust-row">
+      <div class="trust-item"><div class="trust-num">3%</div><div class="trust-lbl">is all you need upfront</div></div>
+      <div class="trust-item"><div class="trust-num">2 min</div><div class="trust-lbl">eligibility check</div></div>
+      <div class="trust-item"><div class="trust-num">£0</div><div class="trust-lbl">cost to apply</div></div>
+    </div>
+  </div>
+  <div class="cta-right reveal visible" style="transition-delay:0.15s">
+    <div class="form-title">Check your eligibility</div>
+    <div class="form-sub">Tell us a little about your situation and we'll come back with indicative terms — no credit check, no commitment.</div>
+    <div class="fg-row">
+      <div class="fg"><label>First name</label><input type="text" placeholder="Jane"></div>
+      <div class="fg"><label>Last name</label><input type="text" placeholder="Smith"></div>
+    </div>
+    <div class="fg"><label>Email address</label><input type="email" placeholder="jane@example.com"></div>
+    <div class="fg"><label>Phone number</label><input type="tel" placeholder="+44 7700 000000"></div>
+    <div class="fg-row">
+      <div class="fg"><label>Property budget</label><select><option>Up to £300k</option><option>£300k–£500k</option><option selected="">£500k–£750k</option><option>£750k+</option></select></div>
+      <div class="fg"><label>Your deposit available</label><select><option>Under 2%</option><option selected="">3%–5%</option><option>5%–10%</option><option>10%+</option></select></div>
+    </div>
+    <button class="btn-form">Get my indicative terms →</button>
+    <div class="form-fine">No credit check. No commitment. Your data is used only to assess eligibility and will not be shared with third parties without your consent.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">EquiStep</div>
+  <div class="footer-legal">EquiStep is a trading name. This page is for illustrative purposes only and does not constitute financial advice. Property values can fall as well as rise. All percentage figures are illustrative and based on a 3.75% annual mortgage rate, 25-year repayment term, 2% annual house price growth and 10% equity conversion at year 5 — your actual figures will vary. The 7% of purchase price not required upfront remains the buyer's own funds to deploy at their discretion. Please seek independent financial advice before entering into any property finance arrangement.</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('prog').style.width = (window.scrollY / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  });
+  const io = new IntersectionObserver(e => e.forEach(x => {
+    if (x.isIntersecting) {
+      x.target.classList.add('visible');
+      x.target.querySelectorAll('.dv-bar-fill').forEach(b => {
+        b.style.width = b.dataset.w + '%';
+      });
+      io.unobserve(x.target);
+    }
+  }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(r => io.observe(r));
+</script>
+
+
+</body></html>
